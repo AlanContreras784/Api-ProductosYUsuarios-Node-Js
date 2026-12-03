@@ -4,6 +4,7 @@ import { join, __dirname } from "./src/utils/index.js";
 //import userRoutes from "./routes/user.route.js";
 import productsRoutes from "./src/routes/products.route.js";
 import rutasLog from "./src/routes/auth.route.js";
+import pedidosRoutes from "./src/routes/pedidos.route.js";
 import 'dotenv/config';
 //import { authentication } from "./src/middleware/authentication.js"
 
@@ -11,10 +12,13 @@ import 'dotenv/config';
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Detrás de Vercel: así req.ip es la IP real del cliente (lo usa el límite de pedidos)
+app.set("trust proxy", 1);
+
 const corsOptions = {
   //origin: ['http://localhost:3000', 'https://entrega-final-tt-react-js.vercel.app'], // dominios permitidos
   origin: ['http://localhost:4000','http://localhost:3000', 'https://e-commerce-cero-huella.vercel.app'], // Permitir solicitudes desde cualquier origen (no recomendado para producción)
-  methods: ['GET', 'POST', 'PUT', 'DELETE'],                  // métodos permitidos
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],                  // métodos permitidos
   allowedHeaders: ['Content-Type', 'Authorization'],          // cabeceras permitidas
   exposedHeaders: ['Content-Length'],                         // cabeceras visibles al cliente
   credentials: true,                                          // habilitar credenciales
@@ -56,6 +60,7 @@ app.get("/", (req, res) => {
 });
 //app.use("/api/users", userRoutes);
 app.use("/api", productsRoutes);
+app.use("/api", pedidosRoutes);
 
 
 
